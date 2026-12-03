@@ -1,5 +1,5 @@
 import { app, dialog } from 'electron';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { getPortablePaths } from './portablePaths.js';
@@ -39,9 +39,8 @@ if (portablePaths != null) {
     }
 
     // Fail clearly instead of silently falling back to AppData when the portable folder is read-only.
-    const writeProbePath = join(portablePaths.dataDir, '.write-test');
-    writeFileSync(writeProbePath, '', { flag: 'w' });
-    rmSync(writeProbePath);
+    const writeProbeDir = mkdtempSync(join(portablePaths.dataDir, '.write-test-'));
+    rmSync(writeProbeDir, { recursive: true });
 
     // Set Electron paths before app.whenReady() and before any BrowserWindow/session is created.
     for (const [name, path] of Object.entries(electronPaths)) {
