@@ -1,8 +1,10 @@
+import './portable.js';
 import winston from 'winston';
 import util from 'node:util';
 // eslint-disable-next-line import-js/no-extraneous-dependencies
 import { app } from 'electron';
 import { join } from 'node:path';
+import { portableDataDir } from './portable.js';
 // eslint-disable-next-line import-js/no-extraneous-dependencies
 import type { TransformableInfo } from 'logform';
 
@@ -29,7 +31,7 @@ const createLogger = () => winston.createLogger({
   ),
 });
 
-const logDirPath = app.isPackaged ? app.getPath('userData') : '.';
+const logDirPath = portableDataDir != null ? join(portableDataDir, 'logs') : app.isPackaged ? app.getPath('userData') : '.';
 export const logFilePath = join(logDirPath, 'app.log');
 
 const logger = createLogger();
