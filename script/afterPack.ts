@@ -24,7 +24,7 @@ export default async function afterPack({ appOutDir, arch, electronPlatformName,
   if (electronPlatformName === 'win32') {
     // The marker enables portable storage only for the unpacked Windows desktop build.
     // Microsoft Store packages are excluded at runtime via process.windowsStore.
-    writeFileSync(join(appOutDir, 'portable.mode'), 'LosslessCut Windows portable mode\\n');
+    writeFileSync(join(appOutDir, 'portable.mode'), 'LosslessCut Windows portable mode\n');
     mkdirSync(join(appOutDir, 'Output'), { recursive: true });
     writeFileSync(join(appOutDir, 'PORTABLE-README.txt'), [
       'LosslessCut portable build',
@@ -33,6 +33,6 @@ export default async function afterPack({ appOutDir, arch, electronPlatformName,
       'The Output folder is available as a destination for exported media.',
       'Run LosslessCut from a folder where your Windows user has write permission.',
       '',
-    ].join('\\n'));
+    ].join('\n'));
   }
 }
