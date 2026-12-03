@@ -17,4 +17,4 @@ Exported media and project files remain governed by the user's selected output/p
 
 ## Build
 
-Run **Actions → Build/release → Run workflow** on the fork. Download the `LosslessCut-win-x64.7z` artifact from the Windows x64 job. Extract the archive and run `LosslessCut.exe`; the `data` directory is created on first launch.
+On the fork, open **Actions → Build/release → Run workflow** and select the `feature/windows-portable-data` branch in the branch selector. The existing workflow builds several platforms; download the `LosslessCut-win-x64.7z` artifact from the Windows x64 job. Extract the archive and run `LosslessCut.exe`; the `data` directory is created on first launch.
