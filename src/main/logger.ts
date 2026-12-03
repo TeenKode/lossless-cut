@@ -1,4 +1,3 @@
-import './portable.js';
 import winston from 'winston';
 import util from 'node:util';
 // eslint-disable-next-line import-js/no-extraneous-dependencies
@@ -31,7 +30,9 @@ const createLogger = () => winston.createLogger({
   ),
 });
 
-const logDirPath = portableDataDir != null ? join(portableDataDir, 'logs') : app.isPackaged ? app.getPath('userData') : '.';
+const logDirPath = portableDataDir != null
+  ? join(portableDataDir, 'logs')
+  : app.isPackaged ? app.getPath('userData') : '.';
 export const logFilePath = join(logDirPath, 'app.log');
 
 const logger = createLogger();
