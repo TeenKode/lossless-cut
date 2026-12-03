@@ -9,6 +9,7 @@ import type { KeyBinding, Config } from '../common/types.js';
 import logger from './logger.js';
 import { isWindows, pathExists } from './util.js';
 import { fallbackLng } from './i18nCommon.js';
+import { isPortableMode } from './portable.js';
 
 const { app } = electron;
 
@@ -182,10 +183,12 @@ const configFileName = 'config.json'; // note: this is also hard-coded inside el
 // For portable app: https://github.com/mifi/lossless-cut/issues/645
 async function lookForNeighbourConfigFile() {
   try {
+    // In portable mode Electron's userData path already points to the data directory.
+    // Do not pick up a legacy config.json beside the executable.
     // https://github.com/mifi/lossless-cut/issues/645#issuecomment-1001363314
     // https://stackoverflow.com/questions/46307797/how-to-get-the-original-path-of-a-portable-electron-app
     // https://github.com/electron-userland/electron-builder/blob/master/docs/configuration/nsis.md
-    if (!isWindows || process.windowsStore) return undefined;
+    if (isPortableMode || !isWindows || process.windowsStore) return undefined;
     const appExeDir = process.env['PORTABLE_EXECUTABLE_DIR'] || dirname(app.getPath('exe'));
     const customConfigPath = join(appExeDir, configFileName);
     if (await pathExists(customConfigPath)) return appExeDir;
