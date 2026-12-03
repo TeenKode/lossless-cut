@@ -1,7 +1,7 @@
 // electron-builder afterPack hook: fail the build if the bundled ffmpeg/ffprobe are missing or don't run.
 // electron-builder only warns when an `extraResources` source doesn't exist, so a missing ffmpeg would otherwise ship silently.
 import assert from 'node:assert';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Arch } from 'electron-builder';
 import type { AfterPackContext } from 'electron-builder';
@@ -19,5 +19,20 @@ export default async function afterPack({ appOutDir, arch, electronPlatformName,
     // Like the app does on Linux (see src/main/ffmpeg.ts)
     const { stdout } = await execa(path, ['-hide_banner', '-version'], { env: { LD_LIBRARY_PATH: resourcesDir } });
     console.log(stdout.split('\n', 1)[0]);
+  }
+
+  if (electronPlatformName === 'win32') {
+    // The marker enables portable storage only for the unpacked Windows desktop build.
+    // Microsoft Store packages are excluded at runtime via process.windowsStore.
+    writeFileSync(join(appOutDir, 'portable.mode'), 'LosslessCut Windows portable mode\\n');
+    mkdirSync(join(appOutDir, 'Output'), { recursive: true });
+    writeFileSync(join(appOutDir, 'PORTABLE-README.txt'), [
+      'LosslessCut portable build',
+      '',
+      'Application settings, session data, logs and temporary files are stored in the data folder.',
+      'The Output folder is available as a destination for exported media.',
+      'Run LosslessCut from a folder where your Windows user has write permission.',
+      '',
+    ].join('\\n'));
   }
 }
