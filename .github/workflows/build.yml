@@ -102,6 +102,10 @@ jobs:
 
       - run: ls -R ffmpeg
 
+      - name: Test Windows portable storage paths
+        if: runner.os == 'Windows' && runner.arch == 'X64'
+        run: yarn test run src/main/portablePaths.test.ts
+
       - run: yarn build
 
       - name: Build for macOS
