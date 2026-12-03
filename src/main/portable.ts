@@ -1,4 +1,4 @@
-import { app } from 'electron';
+import { app, dialog } from 'electron';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
@@ -54,6 +54,9 @@ if (portablePaths != null) {
     process.env['TMPDIR'] = portablePaths.temp;
   } catch (err) {
     const detail = err instanceof Error ? err.message : String(err);
-    throw new Error(`Portable mode cannot write to "${portablePaths.dataDir}". Move LosslessCut to a writable folder and try again. Original error: ${detail}`);
+    const message = `Portable mode cannot write to "${portablePaths.dataDir}". Move LosslessCut to a writable folder and try again. Original error: ${detail}`;
+    dialog.showErrorBox('LosslessCut portable mode', message);
+    app.exit(1);
+    throw new Error(message);
   }
 }
