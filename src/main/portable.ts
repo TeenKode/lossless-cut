@@ -1,5 +1,5 @@
 import { app } from 'electron';
-import { constants, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 // A marker is added to the Windows 7z package by script/afterPack.ts.
